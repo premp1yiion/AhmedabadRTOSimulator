@@ -1,0 +1,325 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee36f9a272c734540b813ab7f06de1f6, type: 3}
+  m_Name: AhmedabadGJ01TestConfig
+  m_EditorClassIdentifier: AhmedabadRTO.Runtime::AhmedabadRTO.TestConfigSO
+  configName: "Ahmedabad RTO (GJ-01) \u2014 Subhash Bridge / Vastral LMV"
+  notes: Configurable rule preset modeled after Gujarat Parivahan Automated Driving
+    Test Tracks (ADTT). Local RTO rules and tolerances vary; edit values here to
+    match your center.
+  totalTestTimeLimitSeconds: 600
+  maxPenaltyPointsToPass: 20
+  maxMajorViolationsBeforeFail: 1
+  maxMinorViolationsBeforeFail: 4
+  maxEngineStallsBeforeFail: 3
+  requireSeatbeltBeforeMoving: 1
+  disqualifyOnImmediateViolation: 1
+  autoAdvanceStages: 1
+  slopeMaxRollbackMeters: 0.3
+  slopeStopHoldSeconds: 1.5
+  parkingHoldSeconds: 2
+  parkingMaxHeadingErrorDeg: 12
+  parkingMaxCurbDistanceMeters: 0.65
+  parkingMinCurbDistanceMeters: 0.05
+  suddenBrakingThresholdMs2: -6.8
+  dangerousAccelThresholdMs2: 5.2
+  wrongWayDotThreshold: -0.35
+  wrongWayGraceSeconds: 1.6
+  stopSpeedThresholdKmh: 1.2
+  lossOfControlYawRateDegPerSec: 95
+  globalMaxTrackSpeedKmh: 30
+  compoundBoundsXZ:
+    serializedVersion: 2
+    x: -74
+    y: -56
+    width: 148
+    height: 112
+  stages:
+  - stageId: 2
+    stageTitle: 'Stage 1: Gradient / Hill-Start Test'
+    instructions: Fasten seatbelt (B), release handbrake (Space), drive up the incline,
+      stop inside the yellow box for 1.5s, then pull away with less than 30 cm rollback.
+    practiceTip: Pull handbrake (Space) at stop. In Manual mode, raise throttle to
+      ~2000 RPM, ease clutch to bite point, then drop handbrake.
+    enabled: 1
+    timeLimitSeconds: 90
+    maxSpeedKmh: 30
+    requireIndicatorAtEntry: 0
+    requiredEntryIndicator: 0
+    requireIndicatorAtExit: 0
+    requiredExitIndicator: 0
+    requireFullStop: 1
+    requiredStopHoldSeconds: 1.5
+    requireReverseGear: 0
+    maxAllowedMajorViolations: 1
+    failOnCurbTouch: 1
+    failOnBoundaryCross: 1
+    minSpeedWarnKmh: 0
+  - stageId: 3
+    stageTitle: 'Stage 2: Parallel Parking'
+    instructions: Drive past the bay on your left, signal left (Z), shift into Reverse
+      (R), park inside the box for 2s, then signal right (X) and exit safely.
+    practiceTip: "Align rear bumper with the bay's front bollard, turn full left
+      in reverse until ~45\xB0, straighten, then swing right inside the box."
+    enabled: 1
+    timeLimitSeconds: 120
+    maxSpeedKmh: 30
+    requireIndicatorAtEntry: 1
+    requiredEntryIndicator: 1
+    requireIndicatorAtExit: 1
+    requiredExitIndicator: 2
+    requireFullStop: 0
+    requiredStopHoldSeconds: 1.5
+    requireReverseGear: 1
+    maxAllowedMajorViolations: 1
+    failOnCurbTouch: 1
+    failOnBoundaryCross: 1
+    minSpeedWarnKmh: 0
+  - stageId: 1
+    stageTitle: 'Stage 3: Figure-8 Maneuver'
+    instructions: Enter the Figure-8 track smoothly and drive continuously through
+      both intersecting loops within the kerbs.
+    practiceTip: "Hold steady 8\u201312 km/h in 1st gear. Look well ahead toward
+      the next apex to place your front wheels cleanly."
+    enabled: 1
+    timeLimitSeconds: 120
+    maxSpeedKmh: 30
+    requireIndicatorAtEntry: 0
+    requiredEntryIndicator: 0
+    requireIndicatorAtExit: 0
+    requiredExitIndicator: 0
+    requireFullStop: 0
+    requiredStopHoldSeconds: 1.5
+    requireReverseGear: 0
+    maxAllowedMajorViolations: 1
+    failOnCurbTouch: 1
+    failOnBoundaryCross: 1
+    minSpeedWarnKmh: 0
+  - stageId: 4
+    stageTitle: 'Stage 4: S-Shaped Reverse Track'
+    instructions: Align in the staging box, shift to Reverse (R), and reverse smoothly
+      through the entire S-curve using side mirrors.
+    practiceTip: "Go slowly (4\u20137 km/h) and monitor both wing mirrors continuously.
+      Correct steering early before rear wheels near a kerb."
+    enabled: 1
+    timeLimitSeconds: 180
+    maxSpeedKmh: 30
+    requireIndicatorAtEntry: 0
+    requiredEntryIndicator: 0
+    requireIndicatorAtExit: 0
+    requiredExitIndicator: 0
+    requireFullStop: 0
+    requiredStopHoldSeconds: 1.5
+    requireReverseGear: 1
+    maxAllowedMajorViolations: 1
+    failOnCurbTouch: 1
+    failOnBoundaryCross: 1
+    minSpeedWarnKmh: 0
+  - stageId: 5
+    stageTitle: 'Stage 5: Final Exit & Stop'
+    instructions: Drive forward to the Exit gantry and come to a complete stop inside
+      the Finish box to receive your RTO result.
+    practiceTip: Slow down smoothly before the red STOP line and engage the handbrake
+      once stopped.
+    enabled: 1
+    timeLimitSeconds: 90
+    maxSpeedKmh: 30
+    requireIndicatorAtEntry: 0
+    requiredEntryIndicator: 0
+    requireIndicatorAtExit: 0
+    requiredExitIndicator: 0
+    requireFullStop: 1
+    requiredStopHoldSeconds: 1.5
+    requireReverseGear: 0
+    maxAllowedMajorViolations: 1
+    failOnCurbTouch: 0
+    failOnBoundaryCross: 1
+    minSpeedWarnKmh: 0
+  violationRules:
+  - type: 0
+    displayName: Seatbelt not fastened
+    severity: 1
+    penaltyPoints: 10
+    enabled: 1
+    cooldownSeconds: 4
+    suggestion: Always fasten your seatbelt (B) before shifting or moving the vehicle.
+  - type: 1
+    displayName: Indicator not used
+    severity: 0
+    penaltyPoints: 5
+    enabled: 1
+    cooldownSeconds: 3.5
+    suggestion: Use Left (Z) or Right (X) indicators before entering turns, parking
+      bays, or lane exits.
+  - type: 2
+    displayName: Curb touched
+    severity: 1
+    penaltyPoints: 15
+    enabled: 1
+    cooldownSeconds: 1.5
+    suggestion: Wide turn entry and lower speed help keep wheels well clear of boundary
+      kerbs.
+  - type: 3
+    displayName: Track boundary crossed
+    severity: 2
+    penaltyPoints: 30
+    enabled: 1
+    cooldownSeconds: 2
+    suggestion: Automated RTO sensors treat crossing the outer yellow boundary line
+      as an immediate fault.
+  - type: 4
+    displayName: Sensor pole hit
+    severity: 2
+    penaltyPoints: 35
+    enabled: 1
+    cooldownSeconds: 1.5
+    suggestion: Check wing mirrors and front hood corners to maintain clearance from
+      IR sensor bollards.
+  - type: 5
+    displayName: Wrong direction detected
+    severity: 1
+    penaltyPoints: 15
+    enabled: 1
+    cooldownSeconds: 3
+    suggestion: Follow painted directional arrows on the asphalt and enter each stage
+      from its marked start.
+  - type: 6
+    displayName: Speed too high for maneuver
+    severity: 0
+    penaltyPoints: 6
+    enabled: 1
+    cooldownSeconds: 3
+    suggestion: Keep speed at or below 30 km/h across the entire track for precise
+      steering and timely braking.
+  - type: 7
+    displayName: Excessive rollback on slope
+    severity: 2
+    penaltyPoints: 35
+    enabled: 1
+    cooldownSeconds: 2.5
+    suggestion: On Ahmedabad RTO gradients, rollback over 30 cm fails the test. Use
+      handbrake + clutch bite.
+  - type: 8
+    displayName: Missed gradient stop box
+    severity: 1
+    penaltyPoints: 15
+    enabled: 1
+    cooldownSeconds: 3
+    suggestion: Stop completely with front wheels inside the yellow sensor stop box
+      on the incline.
+  - type: 9
+    displayName: Did not hold full stop
+    severity: 1
+    penaltyPoints: 10
+    enabled: 1
+    cooldownSeconds: 3
+    suggestion: Bring speed to 0 km/h and hold for 1.5 seconds before restarting
+      up the slope.
+  - type: 10
+    displayName: Parking maneuver incomplete
+    severity: 1
+    penaltyPoints: 15
+    enabled: 1
+    cooldownSeconds: 4
+    suggestion: Reverse cleanly inside the parallel parking bay and hold still for
+      2 seconds.
+  - type: 11
+    displayName: Vehicle misaligned in bay
+    severity: 0
+    penaltyPoints: 8
+    enabled: 1
+    cooldownSeconds: 4
+    suggestion: Straighten your wheels earlier while backing in so the car finishes
+      parallel to the kerb.
+  - type: 12
+    displayName: Parking boundary touched
+    severity: 2
+    penaltyPoints: 30
+    enabled: 1
+    cooldownSeconds: 2
+    suggestion: Ensure bumpers and wheels remain inside the marked parallel parking
+      box.
+  - type: 13
+    displayName: Failed to stop at stop line
+    severity: 1
+    penaltyPoints: 12
+    enabled: 1
+    cooldownSeconds: 3
+    suggestion: Always stop completely before marked white/red stop lines.
+  - type: 14
+    displayName: Sudden harsh braking
+    severity: 0
+    penaltyPoints: 4
+    enabled: 1
+    cooldownSeconds: 2.5
+    suggestion: Modulate the brake pedal progressively instead of slamming it.
+  - type: 15
+    displayName: Aggressive acceleration
+    severity: 0
+    penaltyPoints: 4
+    enabled: 1
+    cooldownSeconds: 2.5
+    suggestion: Apply throttle smoothly for controlled low-speed maneuvers.
+  - type: 16
+    displayName: Engine stalled
+    severity: 0
+    penaltyPoints: 5
+    enabled: 1
+    cooldownSeconds: 3
+    suggestion: Ease the clutch out gradually around the bite point while adding
+      slight throttle.
+  - type: 17
+    displayName: Maneuver time limit exceeded
+    severity: 2
+    penaltyPoints: 30
+    enabled: 1
+    cooldownSeconds: 10
+    suggestion: Practice smooth transitions in Practice Mode to finish each stage
+      calmly within time.
+  - type: 18
+    displayName: Total test time exceeded
+    severity: 2
+    penaltyPoints: 30
+    enabled: 1
+    cooldownSeconds: 10
+    suggestion: Maintain steady pacing across stages without unnecessary delays.
+  - type: 19
+    displayName: Loss of vehicle control
+    severity: 2
+    penaltyPoints: 35
+    enabled: 1
+    cooldownSeconds: 2.5
+    suggestion: Reduce steering speed and stay below 20 km/h inside tight maneuvering
+      lanes.
+  - type: 20
+    displayName: Obstacle/wall collision
+    severity: 2
+    penaltyPoints: 40
+    enabled: 1
+    cooldownSeconds: 1.5
+    suggestion: Maintain spatial awareness using both FPP mirrors and proper speed.
+  - type: 21
+    displayName: Left test track area
+    severity: 2
+    penaltyPoints: 40
+    enabled: 1
+    cooldownSeconds: 3
+    suggestion: Remain within the designated RTO test ground until reaching the final
+      Exit checkpoint.
+  - type: 22
+    displayName: Incorrect gear used
+    severity: 0
+    penaltyPoints: 5
+    enabled: 1
+    cooldownSeconds: 4
+    suggestion: Use Reverse (R) for parallel parking entry and the S-shaped reverse
+      track.

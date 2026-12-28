@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmedabad RTO 3D Driving Test Simulator (GJ-01)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- MAIN MENU -->
+  <div id="main-menu" class="overlay">
+    <div class="menu-card">
+      <div class="badge-top">GJ-01 AUTOMATED DRIVING TEST TRACK</div>
+      <h1>AHMEDABAD RTO<br/><span>3D Driving Test Simulator</span></h1>
+      <p class="subtitle">Subhash Bridge / Vastral LMV Layout &bull; Slope &bull; Parallel Parking &bull; Figure-8 &bull; Reverse-S</p>
+
+      <div class="menu-buttons">
+        <button id="btn-start-test" class="btn btn-green">START RTO TEST</button>
+        <button id="btn-start-practice" class="btn btn-blue">PRACTICE MODE (GUIDED)</button>
+        <button id="btn-start-free" class="btn btn-slate">FREE DRIVE</button>
+        <button id="btn-open-settings" class="btn btn-dark">SETTINGS</button>
+      </div>
+
+      <div id="menu-best-score" class="best-score-badge">BEST PASS: --:--</div>
+
+      <div class="controls-strip">
+        <span><b>W/A/S/D</b> Drive</span>
+        <span><b>Space</b> Handbrake</span>
+        <span><b>B</b> Seatbelt</span>
+        <span><b>Z/X/H</b> Signals</span>
+        <span><b>Q/E/R</b> Gears</span>
+        <span><b>C/Shift</b> Clutch</span>
+        <span><b>F</b> Horn</span>
+        <span><b>L</b> Lights</span>
+        <span><b>M</b> Mute</span>
+        <span><b>I</b> Ignition</span>
+        <span><b>V</b> Camera</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE HUD -->
+  <div id="hud" class="hidden">
+    <!-- Top Left: Stage Card -->
+    <div class="hud-card top-left">
+      <div id="hud-mode-badge" class="mode-badge">RTO TEST MODE</div>
+      <div id="hud-stage-title" class="stage-title">Stage 1: Entry &amp; Curved Track</div>
+      <div id="hud-stage-desc" class="stage-desc">Fasten seatbelt (B) and follow the marked lane.</div>
+      <div class="stage-pills" id="stage-pills">
+        <span class="spill active">SLOPE</span>
+        <span class="spill">PARK</span>
+        <span class="spill">8</span>
+        <span class="spill">REV-S</span>
+        <span class="spill">EXIT</span>
+      </div>
+    </div>
+
+    <!-- Top Center: Always-Visible Next Action Coaching Banner + Feedback Toast -->
+    <div id="next-action-banner" class="action-banner">STEP 1: Press [B] to Fasten Seatbelt</div>
+    <div id="feedback-toast" class="toast hidden">
+      <span id="feedback-text"></span>
+    </div>
+
+    <!-- Top Right: Timer, Faults, Camera & Seatbelt -->
+    <div class="hud-card top-right">
+      <div class="tr-row">
+        <div id="hud-timer" class="timer">00:00</div>
+        <div id="hud-grade" class="grade-mini">GRADE: 0.0%</div>
+      </div>
+      <div class="tr-row" style="margin-bottom:6px;">
+        <div id="hud-faults" class="faults">Faults: 0 (0 pts)</div>
+        <div id="hud-fps" class="fps-mini" style="margin-top:0;">60 FPS</div>
+      </div>
+      <div class="tr-actions">
+        <button id="btn-cam" class="chip-btn chip-blue">CAM: TPP (V)</button>
+        <button id="btn-belt" class="chip-btn chip-red">BELT (B)</button>
+        <button id="btn-tx" class="chip-btn chip-dark">AUTO</button>
+        <button id="btn-lights" class="chip-btn chip-dark" title="Headlights (L)">&#9728;</button>
+        <button id="btn-mute" class="chip-btn chip-dark" title="Mute Audio (M)">SFX</button>
+        <button id="btn-pause" class="chip-btn chip-dark">II</button>
+      </div>
+    </div>
+
+    <!-- Bottom Left: Live Minimap -->
+    <div class="hud-card bottom-left minimap-card">
+      <div class="mini-label">TRACK MAP (GJ-01)</div>
+      <canvas id="minimap" width="268" height="196"></canvas>
+    </div>
+
+    <!-- Bottom Center: Parking / Slope Sensor Widget + Practice Stage Controls -->
+    <div class="bottom-center-stack">
+      <div id="sensor-widget" class="sensor-card hidden">
+        <div id="sensor-status" class="sensor-status">REVERSE INTO PARALLEL BAY</div>
+        <div class="sensor-bars">
+          <div class="sbar"></div><div class="sbar"></div><div class="sbar"></div><div class="sbar"></div><div class="sbar"></div>
+        </div>
+        <div id="sensor-dist" class="sensor-dist">SENSOR: CLEAR</div>
+      </div>
+
+      <div id="practice-bar" class="practice-bar hidden">
+        <button id="btn-retry-stage" class="chip-btn chip-dark">Restart Stage</button>
+        <button id="btn-jump-0" class="chip-btn chip-dark">Slope</button>
+        <button id="btn-jump-1" class="chip-btn chip-dark">Park</button>
+        <button id="btn-jump-2" class="chip-btn chip-dark">8</button>
+        <button id="btn-jump-3" class="chip-btn chip-dark">Rev-S</button>
+        <button id="btn-jump-4" class="chip-btn chip-dark">Exit</button>
+      </div>
+    </div>
+
+    <!-- Bottom Right: Instrument Cluster -->
+    <div class="hud-card bottom-right cluster-card">
+      <div class="cluster-main">
+        <div class="speed-block">
+          <div id="hud-speed" class="speed-num">0</div>
+          <div class="speed-unit">KM/H</div>
+        </div>
+        <div class="gear-block">
+          <div id="hud-gear" class="gear-num">N</div>
+          <div id="hud-rpm" class="rpm-label">800 RPM</div>
+        </div>
+      </div>
+      <div class="cluster-lamps">
+        <span id="lamp-left" class="ind-arrow">&#9664;</span>
+        <span id="lamp-right" class="ind-arrow">&#9654;</span>
+        <span id="lamp-hb" class="hb-badge on">HANDBRAKE</span>
+        <span id="lamp-tx" class="tx-badge">AUTO-CLUTCH</span>
+      </div>
+      <div class="pedal-strip">
+        <div class="pedal-meter"><span class="p-lbl">C</span><div class="p-track"><div id="bar-clutch" class="p-fill blue"></div></div></div>
+        <div class="pedal-meter"><span class="p-lbl">B</span><div class="p-track"><div id="bar-brake" class="p-fill red"></div></div></div>
+        <div class="pedal-meter"><span class="p-lbl">A</span><div class="p-track"><div id="bar-accel" class="p-fill green"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE PANEL -->
+  <div id="pause-panel" class="overlay hidden">
+    <div class="modal-card">
+      <h2>SIMULATION PAUSED</h2>
+      <div class="menu-buttons">
+        <button id="btn-resume" class="btn btn-green">RESUME</button>
+        <button id="btn-restart" class="btn btn-blue">RESTART TEST</button>
+        <button id="btn-pause-settings" class="btn btn-slate">SETTINGS</button>
+        <button id="btn-to-menu" class="btn btn-red">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS PANEL -->
+  <div id="settings-panel" class="overlay hidden">
+    <div class="modal-card settings-card">
+      <h2>SIMULATOR SETTINGS</h2>
+      <div class="setting-row">
+        <label for="sel-tx">Transmission Mode</label>
+        <select id="sel-tx">
+          <option value="automatic" selected>Automatic (D / N / R &mdash; Recommended)</option>
+          <option value="manual_auto">Manual (Auto-Clutch &mdash; Q/E/R)</option>
+          <option value="manual_clutch">Manual (With Clutch &mdash; C/Shift)</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label>Car Paint Color (Metallic Clearcoat)</label>
+        <div id="paint-swatches" class="swatch-row">
+          <button type="button" class="swatch active" data-col="#f1f5f9" style="background:#f1f5f9" title="Platinum White Pearl"></button>
+          <button type="button" class="swatch" data-col="#181b20" style="background:#181b20" title="Attitude Black"></button>
+          <button type="button" class="swatch" data-col="#7a6d5d" style="background:#7a6d5d" title="Avant-Garde Bronze"></button>
+          <button type="button" class="swatch" data-col="#9aa3ad" style="background:#9aa3ad" title="Silver Metallic"></button>
+          <button type="button" class="swatch" data-col="#4a372f" style="background:#4a372f" title="Phantom Brown"></button>
+          <button type="button" class="swatch" data-col="#1e3a5f" style="background:#1e3a5f" title="Deep Metallic Blue"></button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <label for="sel-quality">Graphics Quality</label>
+        <select id="sel-quality">
+          <option value="high">High (Crisp Shadows + Sky)</option>
+          <option value="medium" selected>Balanced (Smooth 60 FPS)</option>
+          <option value="low">Performance (Best for Laptops)</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label for="sel-lighting">Time of Day / Lighting</label>
+        <select id="sel-lighting">
+          <option value="day" selected>Afternoon Sun (Default)</option>
+          <option value="dusk">Golden Dusk</option>
+          <option value="night">Night Test (Headlights ON)</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label for="rng-vol">Audio Volume: <span id="lbl-vol">75%</span></label>
+        <input id="rng-vol" type="range" min="0" max="1" step="0.05" value="0.75" />
+      </div>
+      <div class="setting-row">
+        <label for="rng-steer">Steering Sensitivity: <span id="lbl-steer">1.0x</span></label>
+        <input id="rng-steer" type="range" min="0.5" max="1.8" step="0.1" value="1.0" />
+      </div>
+      <div class="setting-row check-row">
+        <label><input id="chk-mirrors" type="checkbox" checked /> Enable Live FPP Mirrors</label>
+      </div>
+      <div class="setting-row check-row">
+        <label><input id="chk-rollback" type="checkbox" checked /> Strict 30 cm Slope Rollback Limit</label>
+      </div>
+      <button id="btn-close-settings" class="btn btn-blue" style="margin-top:16px;">DONE</button>
+    </div>
+  </div>
+
+  <!-- RESULTS PANEL -->
+  <div id="results-panel" class="overlay hidden">
+    <div class="results-card">
+      <div id="res-banner" class="res-banner pass">
+        <h2 id="res-title">TEST RESULT: PASS</h2>
+      </div>
+      <div id="res-summary" class="res-summary"></div>
+      <div class="res-columns">
+        <div class="res-box">
+          <h3>STAGE BREAKDOWN &amp; VIOLATIONS</h3>
+          <div id="res-details" class="res-scroll"></div>
+        </div>
+        <div class="res-box">
+          <h3>IMPROVEMENT SUGGESTIONS</h3>
+          <div id="res-tips" class="res-scroll tips-text"></div>
+        </div>
+      </div>
+      <div class="res-actions">
+        <button id="btn-res-cert" class="btn btn-green">DOWNLOAD CERTIFICATE</button>
+        <button id="btn-res-retry" class="btn btn-blue">TRY AGAIN</button>
+        <button id="btn-res-menu" class="btn btn-slate">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOUCH CONTROLS (Mobile / Tablet) -->
+  <div id="touch-controls" class="touch-pad hidden">
+    <div class="touch-left">
+      <button id="tc-left" class="t-btn">&#9664;</button>
+      <button id="tc-right" class="t-btn">&#9654;</button>
+    </div>
+    <div class="touch-right">
+      <button id="tc-brake" class="t-btn t-red">BRK</button>
+      <button id="tc-gas" class="t-btn t-green">GAS</button>
+    </div>
+  </div>
+
+  <div id="cdn-warning" class="overlay hidden">
+    <div class="modal-card">
+      <h2>3D Engine Could Not Load</h2>
+      <p style="color:#cbd5e1;font-size:14px;line-height:1.5;">Three.js failed to load from the CDN. Please check your internet connection and refresh the page.</p>
+    </div>
+  </div>
+
+  <!-- AI RULES CHATBOT -->
+  <button id="btn-ai-toggle" class="ai-toggle-btn" title="Ask AI about RTO rules (T)">AI COACH [T]</button>
+  <div id="ai-chat-panel" class="ai-chat-panel hidden">
+    <div class="ai-chat-header">
+      <div class="ai-chat-title">RTO AI COACH <span id="ai-status-badge" class="ai-badge offline">OFFLINE AI</span></div>
+      <div class="ai-header-actions">
+        <button id="btn-ai-api" class="ai-mini-btn" title="Optional Gemini API Key">API</button>
+        <button id="btn-ai-close" class="ai-mini-btn ai-close-btn" title="Close">&times;</button>
+      </div>
+    </div>
+    <div id="ai-api-bar" class="ai-api-bar hidden">
+      <input id="ai-api-key" type="password" placeholder="Optional Gemini API Key..." />
+      <button id="btn-ai-api-save" class="ai-save-btn">SAVE</button>
+    </div>
+    <div id="ai-chat-messages" class="ai-chat-messages"></div>
+    <div class="ai-chips">
+      <button class="ai-chip" data-q="Slope rule?">Slope?</button>
+      <button class="ai-chip" data-q="How to parallel park?">Park?</button>
+      <button class="ai-chip" data-q="Figure-8 rule?">Fig-8?</button>
+      <button class="ai-chip" data-q="Reverse S rule?">Rev-S?</button>
+      <button class="ai-chip" data-q="What should I do now?">Now?</button>
+      <button class="ai-chip" data-q="How to pass?">Pass?</button>
+    </div>
+    <div class="ai-input-row">
+      <input id="ai-chat-input" type="text" placeholder="Ask about track rules..." autocomplete="off" />
+      <button id="btn-ai-send" class="ai-send-btn">SEND</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="simulator.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>
