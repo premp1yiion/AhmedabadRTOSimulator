@@ -17,7 +17,8 @@
       <p class="subtitle">Subhash Bridge / Vastral LMV Layout &bull; Slope &bull; Parallel Parking &bull; Figure-8 &bull; Reverse-S</p>
 
       <div class="menu-buttons">
-        <button id="btn-start-test" class="btn btn-green">START RTO TEST</button>
+        <button id="btn-start-test" class="btn btn-green">START 4-WHEELER TEST (FORTUNER)</button>
+        <button id="btn-start-2w" class="btn btn-amber">START 2-WHEELER TEST (HELMET)</button>
         <button id="btn-start-practice" class="btn btn-blue">PRACTICE MODE (GUIDED)</button>
         <button id="btn-start-free" class="btn btn-slate">FREE DRIVE</button>
         <button id="btn-open-settings" class="btn btn-dark">SETTINGS</button>
@@ -28,7 +29,7 @@
       <div class="controls-strip">
         <span><b>W/A/S/D</b> Drive</span>
         <span><b>Space</b> Handbrake</span>
-        <span><b>B</b> Seatbelt</span>
+        <span><b>B</b> Belt / Helmet</span>
         <span><b>Z/X/H</b> Signals</span>
         <span><b>Q/E/R</b> Gears</span>
         <span><b>C/Shift</b> Clutch</span>
@@ -76,6 +77,7 @@
       <div class="tr-actions">
         <button id="btn-cam" class="chip-btn chip-blue">CAM: TPP (V)</button>
         <button id="btn-belt" class="chip-btn chip-red">BELT (B)</button>
+        <button id="btn-cam-wheel" class="chip-btn chip-dark" title="Bare-Hands Virtual Steering Wheel (K)">HAND CAM</button>
         <button id="btn-tx" class="chip-btn chip-dark">AUTO</button>
         <button id="btn-lights" class="chip-btn chip-dark" title="Headlights (L)">&#9728;</button>
         <button id="btn-mute" class="chip-btn chip-dark" title="Mute Audio (M)">SFX</button>
@@ -278,8 +280,27 @@
     </div>
   </div>
 
+  <!-- Floating Bare-Hands AI Virtual Steering Wheel Panel -->
+  <div id="cam-wheel-panel" class="cam-wheel-panel hidden">
+    <div class="cw-header">
+      <span>HAND CAM [K]</span>
+      <button id="btn-cw-close" class="cw-close" title="Close Camera">&times;</button>
+    </div>
+    <canvas id="cam-wheel-canvas" width="248" height="186" title="Hold 2 hands like a steering wheel (or 1 palm)"></canvas>
+    <div class="cw-bar"><div id="cam-wheel-bar-dot" class="cw-bar-dot"></div></div>
+    <div id="cam-wheel-status" class="cw-status">Show 1 or 2 bare hands</div>
+    <div class="cw-actions">
+      <button id="btn-cw-lock" class="cw-btn" title="Switch mode: MOVE (slide 1 hand L/R) / 2H (tilt 2 hands like wheel) / 1H (locked single hand)">MOVE</button>
+      <button id="btn-cw-zero" class="cw-btn" title="Set current hand position/angle as straight center (Shortcut: J)">ZERO</button>
+      <button id="btn-cw-sens" class="cw-btn" title="Turning sensitivity: SOFT / NORM / FAST">NORM</button>
+      <button id="btn-cw-gas" class="cw-btn" title="Gas: OFF (W/S) / AUTO / DEPTH (close=brake, far=gas) / GRIP (fist=gas, palm=brake)">GAS: OFF</button>
+    </div>
+    <div id="cam-wheel-help" class="cw-help">Hold 1 hand up → slide <b>LEFT / RIGHT</b> to steer</div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script src="simulator.js"></script>
   <script src="chatbot.js"></script>
+  <script src="webcam_steer.js"></script>
 </body>
 </html>
